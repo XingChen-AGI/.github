@@ -46,6 +46,8 @@ The open-source organization of **China Telecom Artificial Intelligence Technolo
 
 **Native in the open ecosystem** — Xing4.1-Preview runs directly on the fine-tuning and serving integrations already merged upstream for the Xing 4 family: [**ms-swift**](https://github.com/modelscope/ms-swift) (`v4.6.0+`) and [**LLaMA-Factory**](https://github.com/hiyouga/LLaMA-Factory) (main branch) for fine-tuning, [**SGLang**](https://github.com/sgl-project/sglang) (main branch), the official **vLLM** [plugin](https://github.com/XingChen-AGI/xing4-vllm-plugin) and **vLLM-Ascend** on [Ascend NPUs](https://github.com/XingChen-AGI/Xing4.1-Preview/blob/main/tutorial/vLLM-Ascend/README.md) for serving, with [TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) support under upstream review. The Xing4.0 series additionally runs on [**llama.cpp**](https://github.com/ggml-org/llama.cpp) (`b12174+`) for local GGUF inference and [KTransformers](https://github.com/kvcache-ai/ktransformers), which do not apply to Xing4.1-Preview.
 
+**In agent tooling** — [CC Switch](https://github.com/farion1231/cc-switch), the open-source provider switcher for coding agents, ships built-in **TeleAI** presets for Xing4.1-Preview as of `v4.0.44`, covering Claude Code, Claude Desktop, Codex, OpenCode, OpenClaw, Hermes and Pi: select the provider, paste an API key, and switch — no hand-editing of config files. Thanks to [@farion1231](https://github.com/farion1231) for adding and maintaining the presets.
+
 **Related papers:** [Xing4 Technical Report](https://arxiv.org/abs/2611.22115)
 
 ## Official platform, API & pricing
