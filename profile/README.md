@@ -7,6 +7,7 @@ The open-source organization of **China Telecom Artificial Intelligence Technolo
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/XingChen-AGI/Xing4.1-Preview/blob/main/LICENSE)
 [![Params 285B / 17B](https://img.shields.io/badge/Params-285B%20%2F%2017B%20active-7C3AED)](https://github.com/XingChen-AGI/Xing4.1-Preview)
 [![Context 1M](https://img.shields.io/badge/Context-1M%20native-orange)](https://github.com/XingChen-AGI/Xing4.1-Preview)
+[![Pricing](https://img.shields.io/badge/Pricing-USD%20price%20card-2ea44f)](https://xingchen-agi.github.io/pricing/)
 
 ---
 
@@ -40,7 +41,7 @@ The open-source organization of **China Telecom Artificial Intelligence Technolo
 | License | Apache 2.0 |
 | Release date | **2026-11-23** |
 
-**Benchmarks** — evaluated across reasoning, coding, agent, and long-document reasoning benchmarks against same-class models, including **85.2** on MMLU-Pro, **89.34** on GPQA Diamond, **74.5** on SWE-Bench Pro V2 (Hard51), **80.8** on Terminal-Bench 2.1, and **80.6** on Claw-Eval (text-only). Competitor scores are taken from their public reports; the full table with notes is in the [model card](https://github.com/XingChen-AGI/Xing4.1-Preview#evaluation).
+**Benchmarks** — evaluated across reasoning, coding, agent, and long-document reasoning benchmarks against same-class models, including **85.2** on MMLU-Pro, **89.34** on GPQA Diamond, **74.5** on SWE-Bench Pro V2 (Hard51), **80.8** on Terminal-Bench 2.1, and **80.6** on Claw-Eval (text-only). Competitor scores are taken from their public reports; the full table with notes is in the [model card](https://github.com/XingChen-AGI/Xing4.1-Preview#evaluation-results).
 
 **Weights are released in PyTorch (Hugging Face Transformers) format** — the native training format is MindSpore; the weights were fully converted before release (safetensors shards), so they load directly in Transformers, SGLang and vLLM. Precision builds: [FP8](https://huggingface.co/XingChen-AGI/Xing4.1-Preview-FP8) · [NVFP4](https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4).
 
@@ -48,19 +49,20 @@ The open-source organization of **China Telecom Artificial Intelligence Technolo
 
 **In agent tooling** — [CC Switch](https://github.com/farion1231/cc-switch), the open-source provider switcher for coding agents, ships built-in **TeleAI** presets for Xing4.1-Preview as of `v4.0.44`, covering Claude Code, Claude Desktop, Codex, OpenCode, OpenClaw, Hermes and Pi: select the provider, paste an API key, and switch — no hand-editing of config files. Thanks to [@farion1231](https://github.com/farion1231) for adding and maintaining the presets.
 
-**Related papers:** [Xing4 Technical Report](https://arxiv.org/abs/2611.22115)
+**Related paper:** [TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks](https://arxiv.org/abs/2611.22115)
 
 ## Official platform, API & pricing
 
-Xing4.1-Preview is served through an **OpenAI-compatible API** on the [Tianyi AI open platform](https://www.teleai.com.cn/product/Xing4-1-Preview).
+Xing4.1-Preview is served through an **OpenAI-compatible API** on the **Tianyi AI Open Platform**.
 
-| Item                         | Link                                                                                        |
-| ---------------------------- | ------------------------------------------------------------------------------------------- |
-| Product page                 | [teleai.com.cn/product/Xing4-1-Preview](https://www.teleai.com.cn/product/Xing4-1-Preview)  |
-| API docs (OpenAI-compatible) | `https://api-maas.teleai.com.cn/v1` · model id `Xing4.1-Preview` (see docs on the platform) |
-| Pricing                      | [Pricing](YOUR_PRICING_LINK)                                                                |
-| User Agreement               | [User Agreement](https://www.teleai.com.cn/doc/RUgY3cSPMuhKl06aM1hw/CA3EOJi8MlwJH7gkEVQx)   |
-| Privacy Policy               | [Privacy Policy](https://www.teleai.com.cn/doc/xewi3C5y15p87wcRIKfH/GJet9K8NKJrIKnz1hYuK)   |
+| Item | Link |
+|---|---|
+| Get an account / free trial / buy | [Product page](https://www.teleai.com.cn/product/Xing4-1-Preview) — register, claim **100M free tokens**, top up, then open the model in the [model gallery](https://console.teleai.com.cn/model-service-web/model-gallery) |
+| Pricing (USD per 1M tokens) | [Price card](https://xingchen-agi.github.io/pricing/) · [source repo](https://github.com/XingChen-AGI/pricing) — list price plus the limited-time offer in effect |
+| API documentation | [OpenAI-compatible API reference](https://www.teleai.com.cn/doc/cQo5DXMRNoHECdaPasOv/hjQ3zhABy0YZFlT3o42b) |
+| API base URL | `https://api-maas.teleai.com.cn/v1` |
+| User Agreement | [User Agreement](https://www.teleai.com.cn/doc/RUgY3cSPMuhKl06aM1hw/CA3EOJi8MlwJH7gkEVQx) |
+| Privacy Policy | [Privacy Policy](https://www.teleai.com.cn/doc/xewi3C5y15p87wcRIKfH/GJet9K8NKJrIKnz1hYuK) |
 
 **API access (OpenAI-compatible):**
 
@@ -73,23 +75,23 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="Xing4.1-Preview",
+    model="Xing4.1-Preview",  # returned as lowercase "xing4.1-preview"; comparisons are case-insensitive
     messages=[{"role": "user", "content": "Hello!"}],
 )
 print(response.choices[0].message.content)
 ```
 
-For details on capabilities, context window, and usage limits, see the official product page and API documentation on the platform.
+The model id is case-sensitive on input: send `Xing4.1-Preview` exactly as provisioned for your key. Responses echo it in lowercase (`xing4.1-preview`), so compare ids case-insensitively. Capabilities include streaming, tool/function calling, a reasoning toggle (`chat_template_kwargs.enable_thinking`, on by default), and structured output via `response_format` (`json_object` and `json_schema`). See the API reference for the full request schema.
 
 ### Xing4.0 series — our first agentic workhorse
 
-- [GitHub](https://github.com/XingChen-AGI/Xing4.0-29B-A4B) · [Hugging Face](https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B) · [ModelScope](https://modelscope.cn/) · License: Apache 2.0
+- [GitHub](https://github.com/XingChen-AGI/Xing4.0-29B-A4B) · [Hugging Face](https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B) · [ModelScope](https://modelscope.cn/models/XingChen-AGI/Xing4.0-29B-A4B) · License: Apache 2.0
 
 **[Xing4.0-29B-A4B](https://github.com/XingChen-AGI/Xing4.0-29B-A4B)**: a 29B / 4B-active MoE with a native 256K context (extensible to 512K), **SWE-bench Verified 75.0** and **SuperCLUE Agent 93.52** (ranked #3), open under Apache 2.0 with BF16 / FP8 / W8A8 / GGUF builds. Xing4.0 and Xing4.1 use different architectures (Xing4.1 adopts MLA + DSA), but because their upstream interfaces stay compatible, Xing4.1 reuses the merged fine-tuning and serving support listed above (llama.cpp and KTransformers remain Xing4.0-only).
 
 Related work:
 
-- [Xing4.0-plugin](https://github.com/XingChen-AGI/Xing4.0-plugin) — load and serve Xing4.0-29B-A4B in vLLM as an out-of-tree plugin
+- [xing4-vllm-plugin](https://github.com/XingChen-AGI/xing4-vllm-plugin) — load and serve Xing4.0-29B-A4B in vLLM as an out-of-tree plugin
 - [CMPA-SLU](https://github.com/XingChen-AGI/CMPA-SLU) — spoken-language understanding research code
 
 ---
@@ -120,6 +122,14 @@ Weights & code are open-sourced on [Hugging Face](https://huggingface.co/XingChe
 
 ---
 
+## Integrations
+
+- [CC Switch](https://github.com/farion1231/cc-switch) — built-in TeleAI presets for Claude Code, Codex, OpenCode, OpenClaw, Hermes and Pi
+- [models.dev](https://models.dev) — provider/model metadata used by OpenCode and other agent tools
+- ClawHub — `@xingchen-agi/xingchen-agi-provider` for OpenClaw
+
+---
+
 ## Where to find us
 
 | Platform | Handle |
@@ -130,6 +140,7 @@ Weights & code are open-sourced on [Hugging Face](https://huggingface.co/XingChe
 | AtomGit | [atomgit.com/XingChen-AGI](https://atomgit.com/XingChen-AGI) |
 | Modelers | [modelers.cn/XingChen-AGI](https://modelers.cn/user/XingChen-AGI) |
 | Tianyi AI Open Platform | [teleai.com.cn](https://www.teleai.com.cn/) |
+| Pricing | [xingchen-agi.github.io/pricing](https://xingchen-agi.github.io/pricing/) |
 
 ---
 
@@ -140,7 +151,7 @@ Weights & code are open-sourced on [Hugging Face](https://huggingface.co/XingChe
 git clone https://github.com/XingChen-AGI/Xing4.1-Preview.git
 ```
 
-Or try the models through the OpenAI-compatible API on the [Tianyi AI open platform](https://www.teleai.com.cn/).
+Or call the model through the OpenAI-compatible API — create an account on the [product page](https://www.teleai.com.cn/product/Xing4-1-Preview), claim the free trial, and check the [price card](https://xingchen-agi.github.io/pricing/) before you scale.
 
 ---
 
