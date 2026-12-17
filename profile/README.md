@@ -11,7 +11,7 @@ The open-source organization of **China Telecom Artificial Intelligence Technolo
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/XingChen-AGI/Xing4.1-Preview/blob/main/LICENSE)
 [![Params 285B / 17B](https://img.shields.io/badge/Params-285B%20%2F%2017B%20active-7C3AED)](https://github.com/XingChen-AGI/Xing4.1-Preview)
 [![Context 1M](https://img.shields.io/badge/Context-1M%20native-orange)](https://github.com/XingChen-AGI/Xing4.1-Preview)
-[![Speech stack](https://img.shields.io/badge/Speech-6%20projects-0F8A5F)](#speech--audio)
+[![Speech stack](https://img.shields.io/badge/Speech-8%20projects-0F8A5F)](#speech--audio)
 
 [![Hosted API](https://img.shields.io/badge/Hosted_API-China_Telecom_AI-1F6FEB?style=for-the-badge)](https://www.teleai.com.cn/product/Xing4-1-Preview)
 [![Free trial](https://img.shields.io/badge/Free_trial-claim_on_signup-2EA043?style=for-the-badge)](https://www.teleai.com.cn/product/Xing4-1-Preview)
@@ -108,7 +108,7 @@ Related: [Xing4.0-plugin](https://github.com/XingChen-AGI/Xing4.0-plugin) (out-o
 
 ## Speech & audio
 
-The Xing-Audio speech stack includes four models and two evaluation projects, covering speech front-end processing, recognition, and evaluation of generated speech and spoken interaction. Each project can be used independently for speech research and real-world applications.
+The Xing-Audio speech stack includes four models, two evaluation benchmarks, and two engineering toolkits, covering speech data processing, front-end processing, recognition, and evaluation of generated speech, spoken interaction, and ASR APIs. Each project can be used independently for speech research and real-world applications.
 
 - **[Xing-Audio-DialectASR](https://huggingface.co/XingChen-AGI/Xing-Audio-DialectASR)** — end-to-end recognition over **12 Chinese dialect and accent classes**: one forward pass returns the dialect tag, a punctuated transcript and CTC timestamps, with no dialect router. Average CER **24.85** on the 6-dialect GiGaSpeechBench subset and **12.52** on the WenetSpeech dialect subset, the lowest among the systems compared; companion **DialectLID** reaches **84.92%** on 12-class fine-grained identification. Trained on a companion 460k-hour dialect corpus.
 - **[Xing-Audio-NVVASR](https://huggingface.co/XingChen-AGI/Xing-Audio-NVVASR)** — 1.7B joint recognizer that keeps **non-verbal vocalizations** in the transcript (`[breath] [laugh] [cry] [cough] [throat clearing] [sigh]`), in place and counted. Composite **64.46** across four human-annotated benchmarks, **#1 of 9** systems and **+6.03** over the strongest comparison model.
@@ -116,6 +116,8 @@ The Xing-Audio speech stack includes four models and two evaluation projects, co
 - **[Xing-Audio-TTSJudge](https://github.com/XingChen-AGI/Xing-Audio-TTSJudge)** — evidence-linked **reward model** for generated speech: pairwise preference plus a traceable rationale (audio span → perceptual cue → dimension → verdict). **+16.01 / +11.41 pts** preference accuracy over its backbone, ahead of open baselines SpeechJudge and UniSRM.
 - **[Xing-Audio-InteractionEval](https://github.com/XingChen-AGI/Xing-Audio-InteractionEval)** — benchmark for real-world spoken interaction in Chinese, evaluating **reliable content fulfillment** and **interactional appropriateness**. Covers over 40,000 samples across five Chinese dialects and 11 acoustic conditions; LLM judgments achieve a Spearman correlation above **0.77** with human ratings.
 - **[Xing-Audio-GSREval](https://github.com/XingChen-AGI/Xing-Audio-GSREval)** — evaluation framework and benchmark for **grounded generative speech recognition**, covering four levels of reformulation from literal transcription to speech-grounded structuring. Assesses contextual transcription, concise meeting transcription, dialect translation, structured information generation, and hallucination robustness.
+- **[Xing-Audio-DataPipeline](https://github.com/XingChen-AGI/Xing-Audio-DataPipeline)** — modular, distributed pipeline for **million-hour-scale speech data production**, covering audio processing, speaker-aware segmentation, transcription, alignment, and quality assessment. Supports multi-level parallelism, configurable model backends, and task-level fault recovery.
+- **[Xing-Audio-ASR-EvalKit](https://github.com/XingChen-AGI/Xing-Audio-ASR-EvalKit)** — open-source **ASR API evaluation toolkit** for rapid testing and comparison of recognition results across different service providers using a common set of audio samples.
 
 ---
 
