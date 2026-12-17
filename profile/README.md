@@ -4,14 +4,14 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-<sub>Last updated: 2026-12-10 (v2026-12-10)</sub>
+<sub>Last updated: 2026-12-17 (v2026-12-17)</sub>
 
 The open-source organization of **China Telecom Artificial Intelligence Technology (Beijing) Co., Ltd.** — agentic LLMs, document and vision models, speech, and decision engines.
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/XingChen-AGI/Xing4.1-Preview/blob/main/LICENSE)
 [![Params 285B / 17B](https://img.shields.io/badge/Params-285B%20%2F%2017B%20active-7C3AED)](https://github.com/XingChen-AGI/Xing4.1-Preview)
 [![Context 1M](https://img.shields.io/badge/Context-1M%20native-orange)](https://github.com/XingChen-AGI/Xing4.1-Preview)
-[![Speech stack](https://img.shields.io/badge/Speech-4%20models-0F8A5F)](https://huggingface.co/XingChen-AGI)
+[![Speech stack](https://img.shields.io/badge/Speech-6%20projects-0F8A5F)](#speech--audio)
 
 [![Hosted API](https://img.shields.io/badge/Hosted_API-China_Telecom_AI-1F6FEB?style=for-the-badge)](https://www.teleai.com.cn/product/Xing4-1-Preview)
 [![Free trial](https://img.shields.io/badge/Free_trial-claim_on_signup-2EA043?style=for-the-badge)](https://www.teleai.com.cn/product/Xing4-1-Preview)
@@ -23,7 +23,7 @@ The open-source organization of **China Telecom Artificial Intelligence Technolo
 
 ## Model index
 
-| Model | Type | Headline | Released |
+| Model / Project | Type | Headline | Released |
 |---|---|---|---|
 | **[Xing4.1-Preview](https://github.com/XingChen-AGI/Xing4.1-Preview)** | MoE LLM · 285B total / 17B active · 1M context | MMLU-Pro **85.2** · SWE-Bench Pro V2 (Hard51) **74.5** · Terminal-Bench 2.1 **80.8** | 2026-11-23 |
 | [Xing4.0-29B-A4B](https://github.com/XingChen-AGI/Xing4.0-29B-A4B) | MoE LLM · 29B / 4B active · 256K context | SWE-bench Verified **75.0** · SuperCLUE Agent **93.52** (#3) | 2026-09-16 |
@@ -31,9 +31,11 @@ The open-source organization of **China Telecom Artificial Intelligence Technolo
 | [TeleOCR](https://github.com/caipeng328/TeleOCR) | Document-parsing VLM · ~1.2B | OmniDocBench V1.6 **#1** · **96.87** | 2026-08-14 |
 | [Xing-VL2.0-Decision](https://huggingface.co/XingChen-AGI/Xing-VL2.0-Decision-20261208) | Multimodal typed decision · 27B | Public Vision Index **80.27** (12,210 rows, 0 errors) | 2026-12-08 |
 | [Xing-Audio-DialectASR](https://huggingface.co/XingChen-AGI/Xing-Audio-DialectASR) | Dialect ASR · 12 dialect classes | Avg CER **24.85** (GiGaSpeechBench) · **12.52** (WenetSpeech) | 2026-11-24 |
-| [Xing-Audio-UniFE](https://github.com/XingChen-AGI/Xing-Audio-UniFE) | Unified speech front-end · SR + TSE | One model, two tasks, 9-metric eval suite | 2026-11-24 |
 | [Xing-Audio-NVVASR](https://huggingface.co/XingChen-AGI/Xing-Audio-NVVASR) | ASR + non-verbal vocalizations · 1.7B | Composite **64.46**, #1 of 9 | 2026-11-24 |
-| [Xing-Audio-RealJudge](https://github.com/XingChen-AGI/Xing-Audio-RealJudge) | Speech reward model (LoRA) | **+16.01 pp** preference accuracy over backbone | 2026-11-24 |
+| [Xing-Audio-UniFrontEnd](https://github.com/XingChen-AGI/Xing-Audio-UniFrontEnd) | Unified speech front-end · SR + TSE | One model, two tasks, 9-metric eval suite | 2026-11-24 |
+| [Xing-Audio-TTSJudge](https://github.com/XingChen-AGI/Xing-Audio-TTSJudge) | TTS reward model (LoRA) | **+16.01 pp** preference accuracy over backbone | 2026-11-24 |
+| [Xing-Audio-InteractionEval](https://github.com/XingChen-AGI/Xing-Audio-InteractionEval) | Spoken interaction benchmark | **40,000+** samples · 5 Chinese dialects · 11 acoustic conditions | 2026-11-24 |
+| [Xing-Audio-GSREval](https://github.com/XingChen-AGI/Xing-Audio-GSREval) | Generative ASR evaluation benchmark | Four levels of speech-grounded reformulation · hallucination robustness | 2026-11-24 |
 
 ---
 
@@ -106,12 +108,14 @@ Related: [Xing4.0-plugin](https://github.com/XingChen-AGI/Xing4.0-plugin) (out-o
 
 ## Speech & audio
 
-Four models released on **2026-11-24** cover one pipeline — front-end cleanup, recognition, and evaluation. Each is usable alone; together they form a speech stack for call-center QA, meeting transcription and voice content.
+The Xing-Audio speech stack includes four models and two evaluation projects, covering speech front-end processing, recognition, and evaluation of generated speech and spoken interaction. Each project can be used independently for speech research and real-world applications.
 
-- **[Xing-Audio-UniFE](https://github.com/XingChen-AGI/Xing-Audio-UniFE)** — unified **generative** front-end: one shared-parameter model for speech restoration (denoising, dereverberation, interference suppression, bandwidth extension, declipping, packet loss) and **target-speaker extraction** from a 3–5 s enrollment clip. Ships with a 9-metric evaluation suite and the MultiDistortion benchmark.
 - **[Xing-Audio-DialectASR](https://huggingface.co/XingChen-AGI/Xing-Audio-DialectASR)** — end-to-end recognition over **12 Chinese dialect and accent classes**: one forward pass returns the dialect tag, a punctuated transcript and CTC timestamps, with no dialect router. Average CER **24.85** on the 6-dialect GiGaSpeechBench subset and **12.52** on the WenetSpeech dialect subset, the lowest among the systems compared; companion **DialectLID** reaches **84.92%** on 12-class fine-grained identification. Trained on a companion 460k-hour dialect corpus.
 - **[Xing-Audio-NVVASR](https://huggingface.co/XingChen-AGI/Xing-Audio-NVVASR)** — 1.7B joint recognizer that keeps **non-verbal vocalizations** in the transcript (`[breath] [laugh] [cry] [cough] [throat clearing] [sigh]`), in place and counted. Composite **64.46** across four human-annotated benchmarks, **#1 of 9** systems and **+6.03** over the strongest comparison model.
-- **[Xing-Audio-RealJudge](https://github.com/XingChen-AGI/Xing-Audio-RealJudge)** — evidence-linked **reward model** for generated speech: pairwise preference plus a traceable rationale (audio span → perceptual cue → dimension → verdict). **+16.01 / +11.41 pts** preference accuracy over its backbone, ahead of open baselines SpeechJudge and UniSRM.
+- **[Xing-Audio-UniFrontEnd](https://github.com/XingChen-AGI/Xing-Audio-UniFrontEnd)** — unified **generative** front-end: one shared-parameter model for speech restoration (denoising, dereverberation, interference suppression, bandwidth extension, declipping, packet loss) and **target-speaker extraction** from a 3–5 s enrollment clip. Ships with a 9-metric evaluation suite and the MultiDistortion benchmark.
+- **[Xing-Audio-TTSJudge](https://github.com/XingChen-AGI/Xing-Audio-TTSJudge)** — evidence-linked **reward model** for generated speech: pairwise preference plus a traceable rationale (audio span → perceptual cue → dimension → verdict). **+16.01 / +11.41 pts** preference accuracy over its backbone, ahead of open baselines SpeechJudge and UniSRM.
+- **[Xing-Audio-InteractionEval](https://github.com/XingChen-AGI/Xing-Audio-InteractionEval)** — benchmark for real-world spoken interaction in Chinese, evaluating **reliable content fulfillment** and **interactional appropriateness**. Covers over 40,000 samples across five Chinese dialects and 11 acoustic conditions; LLM judgments achieve a Spearman correlation above **0.77** with human ratings.
+- **[Xing-Audio-GSREval](https://github.com/XingChen-AGI/Xing-Audio-GSREval)** — evaluation framework and benchmark for **grounded generative speech recognition**, covering four levels of reformulation from literal transcription to speech-grounded structuring. Assesses contextual transcription, concise meeting transcription, dialect translation, structured information generation, and hallucination robustness.
 
 ---
 
